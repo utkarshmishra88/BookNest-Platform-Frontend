@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink-950: #0f172e;
+    --ink-900: #1a2550;
+    --ink-800: #1e2d4d;
+    --cream-100: #f5f5f5;
+    --cream-200: #d0d0d0;
+    --amber-book: #ffffff;
+    --amber-warm: #f0f0f0;
+    --scrollbar-thumb: #5a7db8;
+    --scrollbar-track: #1a2550;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink-950 text-cream-100 font-sans antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(90,125,184,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(58,95,156,0.1) 0%, transparent 50%);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber-book); }
+
+  ::selection { background: rgba(212,165,116,0.3); color: var(--cream-100); }
+
+  img { @apply select-none; }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-medium text-sm
+           bg-amber-600 text-white overflow-hidden
+           transition-all duration-200 ease-out
+           hover:bg-amber-700 hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-none
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-200;
+  }
+  .btn-primary:hover::after { @apply opacity-100; }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-sans font-medium text-sm
+           bg-white/15 text-cream-100 border border-white/30
+           transition-all duration-200
+           hover:border-white/60 hover:text-white hover:bg-white/25
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-sans text-sm
+           text-cream-100 transition-all duration-200
+           hover:text-white hover:bg-white/10;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-sans font-medium text-sm
+           bg-rose-book/20 text-rose-book border border-rose-book/30
+           transition-all duration-200
+           hover:bg-rose-book/30 hover:border-rose-book/60;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply relative bg-ink-900 border border-ink-700 rounded-2xl
+           shadow-md backdrop-blur-sm overflow-hidden;
+  }
+
+  .card-glass {
+    @apply relative border border-ink-700 rounded-2xl
+           backdrop-blur-md overflow-hidden
+           bg-ink-900/70;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300
+           hover:border-white/30 hover:shadow-lg hover:-translate-y-1 hover:bg-ink-800;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl font-sans text-sm
+           bg-ink-800/40 border border-ink-700/60 text-cream-100
+           placeholder:text-cream-200/60
+           transition-all duration-200 outline-none
+           focus:border-white/60 focus:ring-1 focus:ring-white/30 focus:bg-ink-800
+           hover:border-ink-700;
+  }
+
+  .label {
+    @apply block text-xs font-sans font-medium text-cream-200 uppercase tracking-wider mb-1.5;
+  }
+
+  /* ── Book card ── */
+  .book-card {
+    @apply relative bg-ink-900 rounded-2xl overflow-hidden
+           border border-ink-700 cursor-pointer
+           transition-all duration-300
+           hover:border-white/40 hover:shadow-book hover:-translate-y-2;
+  }
+
+  .book-spine {
+    @apply absolute left-0 top-0 bottom-0 w-2
+           bg-gradient-to-b from-white/80 via-white/50 to-white/20
+           opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-sans font-medium;
+  }
+  .badge-amber  { @apply badge bg-white/15 text-white border border-white/30; }
+  .badge-green  { @apply badge bg-sage-500/20 text-sage-500/80 border border-sage-500/40; }
+  .badge-red    { @apply badge bg-rose-book/20 text-rose-book border border-rose-book/40; }
+  .badge-blue   { @apply badge bg-ink-600/20 text-cream-100 border border-ink-700/40; }
+
+  /* ── Section headers ── */
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-xs font-sans font-medium
+           text-amber-500 uppercase tracking-[0.2em]
+           before:content-[''] before:w-6 before:h-px before:bg-amber-500;
+  }
+
+  /* ── Star rating ── */
+  .star-filled  { @apply text-white; }
+  .star-empty   { @apply text-cream-300/40; }
+
+  /* ── Dividers ── */
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent my-6;
+  }
+
+  /* ── Loading skeleton ── */
+  .skeleton {
+    @apply bg-gradient-to-r from-ink-800/60 via-ink-700/40 to-ink-800/60
+           bg-[length:200%_100%] animate-shimmer rounded-lg;
+  }
+
+  /* ── Sidebar nav item ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-sans
+           text-cream-200/70 transition-all duration-200 cursor-pointer
+           hover:text-cream-100 hover:bg-ink-800/50;
+  }
+  .nav-item.active {
+    @apply text-white bg-white/15 border border-white/30;
+  }
+
+  /* ── Toast overrides ── */
+  .react-hot-toast { font-family: 'DM Sans', sans-serif !important; font-size: 13px !important; }
+
+  /* ── Page transitions ── */
+  .page-enter { animation: fadeUp 0.5s ease-out both; }
+
+  /* ── Gradient text ── */
+  .text-gradient {
+    @apply bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600
+           bg-clip-text text-transparent;
+  }
+
+  /* ── Glass morphism ── */
+  .glass {
+    @apply bg-ink-900/70 backdrop-blur-xl border border-white/15;
+  }
+
+  /* ── Number inputs ── */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type='number'] { -moz-appearance: textfield; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
